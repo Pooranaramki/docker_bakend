@@ -1,14 +1,23 @@
-const mongoose=require('mongoose')
-let dns=require('dns')
-dns.setServers(['8.8.8.8','8.8.4.4'])
-let connection=async()=>{
-    try {
-          await mongoose.connect(process.env.MONGODBURL)
-          console.log("db connected")
-    } catch (error) {
-        console.log(error.message)
-        process.exit(1)
-    }
-}
 
-module.exports=connection
+const mongoose = require('mongoose');
+
+const connection = async () => {
+    try {
+        const url = process.env.MONGODBURL;
+
+        console.log("MongoDB URL exists:", !!url);
+        console.log("MongoDB URL starts correctly:", 
+            url?.startsWith('mongodb://') || 
+            url?.startsWith('mongodb+srv://')
+        );
+
+        await mongoose.connect(url);
+        console.log("DB connected successfully");
+
+    } catch (error) {
+        console.log("DB Error:", error.message);
+        process.exit(1);
+    }
+};
+
+module.exports = connection;
