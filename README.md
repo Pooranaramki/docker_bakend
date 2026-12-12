@@ -188,3 +188,5 @@ The tests mock mongoose models and nodemailer, so they **need neither MongoDB no
 - `coverage/` is committed to git. You may want to add it to `.gitignore`.
 - There is no `.env.example` file. The [Environment variables](#environment-variables) section above serves as the template.
 - The Redis variables in `.env` are placeholders; Redis is not used yet.
+#   d o c k e r _ b a k e n d  
+ 
